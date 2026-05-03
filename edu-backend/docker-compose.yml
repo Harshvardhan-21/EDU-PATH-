@@ -1,0 +1,29 @@
+services:
+  edupath_postgres:
+    image: postgres:16-alpine
+    container_name: edupath_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: eduuser
+      POSTGRES_PASSWORD: edupass123
+      POSTGRES_DB: edupath_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - edupath_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduuser -d edupath_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - edupath_network
+
+volumes:
+  edupath_postgres_data:
+    name: edupath_postgres_data
+
+networks:
+  edupath_network:
+    name: edupath_network
+    driver: bridge

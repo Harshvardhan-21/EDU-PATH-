@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4f46e5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="64" height="64" rx="14" fill="url(#grad)"/>
+  <!-- Graduation cap - brim -->
+  <polygon points="32,14 56,26 32,38 8,26" fill="white" opacity="0.95"/>
+  <!-- Graduation cap - top -->
+  <polygon points="32,14 56,26 32,20" fill="white" opacity="0.7"/>
+  <!-- Cap string/tassel hang -->
+  <rect x="50" y="26" width="3" height="14" rx="1.5" fill="white" opacity="0.9"/>
+  <circle cx="51.5" cy="42" r="3" fill="white" opacity="0.9"/>
+  <!-- Cap body (3D effect) -->
+  <path d="M20,30 L20,42 Q32,48 44,42 L44,30 L32,36 Z" fill="white" opacity="0.85"/>
+</svg>

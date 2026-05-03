@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      AdminRole @default(ADMIN)
+  isActive  Boolean  @default(true)
+  lastLogin DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model University {
+  id            String   @id @default(cuid())
+  name          String
+  location      String
+  state         String
+  established   Int
+  ranking       Int
+  logo          String?
+  coverImage    String?
+  description   String
+  accreditation String[]
+  facilities    String[]
+  website       String?
+  contactEmail  String?
+  contactPhone  String?
+  tags          String[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  courses      Course[]
+  applications Application[]
+
+  @@map("universities")
+}
+
+model Course {
+  id              String      @id @default(cuid())
+  name            String
+  duration        String
+  level           CourseLevel
+  eligibility     String
+  description     String
+  seats           Int
+  tuitionFee      Float
+  examFee         Float
+  registrationFee Float
+  otherFee        Float
+  totalFee        Float
+  currency        String      @default("INR")
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  universityId String
+  university   University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+
+  applications Application[]
+
+  @@map("courses")
+}
+
+model Application {
+  id                 String            @id @default(cuid())
+  fullName           String
+  email              String
+  phone              String
+  dateOfBirth        String?
+  qualification      String
+  percentage         String
+  preferredCourse    String?
+  state              String
+  message            String?
+  status             ApplicationStatus @default(PENDING)
+  consultationCharge Float?
+  notes              String?
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  universityId String?
+  university   University? @relation(fields: [universityId], references: [id])
+  courseId     String?
+  course       Course?     @relation(fields: [courseId], references: [id])
+
+  @@map("applications")
+}
+
+model SiteContent {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  label     String
+  page      String
+  updatedAt DateTime @updatedAt
+
+  @@map("site_content")
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum CourseLevel {
+  DIPLOMA
+  GRADUATION
+  MASTERS
+  PHD
+}
+
+enum ApplicationStatus {
+  PENDING
+  CONTACTED
+  IN_PROGRESS
+  ADMITTED
+  REJECTED
+  CANCELLED
+}
